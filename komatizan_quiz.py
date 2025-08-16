@@ -26,6 +26,7 @@ class KomatizanQuiz:
             "medium": 5, 
             "hard": 8
         }
+        self.total_time = 0.0  # 全問題の合計回答時間を記録します。
     
     def generate_addition_question(self) -> Tuple[str, int]:
         """足し算の問題を生成します。
@@ -248,6 +249,8 @@ class KomatizanQuiz:
             
             # 回答時間を表示します
             elapsed_time = end_time - start_time
+            self.total_time += elapsed_time  # 合計時間に加算します
+            
             if elapsed_time >= 60:
                 minutes = int(elapsed_time // 60)
                 seconds = int(elapsed_time % 60)
@@ -265,6 +268,15 @@ class KomatizanQuiz:
         if self.total_questions > 0:
             accuracy = (self.score / self.total_questions) * 100
             print(f"正答率: {accuracy:.1f}%")
+            
+            # 平均回答時間を計算して表示します
+            average_time = self.total_time / self.total_questions
+            if average_time >= 60:
+                minutes = int(average_time // 60)
+                seconds = int(average_time % 60)
+                print(f"平均回答時間: {minutes}分{seconds}秒")
+            else:
+                print(f"平均回答時間: {average_time:.1f}秒")
         
         if self.score == self.total_questions:
             print("全問正解です！素晴らしいです！🏆")
